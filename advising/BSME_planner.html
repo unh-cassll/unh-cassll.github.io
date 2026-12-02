@@ -179,23 +179,6 @@ h3 { font-size: 13px; font-weight: 600; }
 .inline input { font-size: 13px; }
 .mini { padding: 4px 8px; font-size: 12px; }
 
-.where {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  padding: 3px 8px;
-  border: 0;
-  border-left: 3px solid var(--g);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: left;
-}
-.where:hover, .where.sel { background: var(--soft); color: var(--ink); }
-.where.bad span:last-child { color: var(--err); }
-
 details { margin-top: 12px; font-size: 13px; }
 summary { cursor: pointer; color: var(--accent); }
 details ul { margin-top: 6px; display: grid; gap: 6px; color: var(--muted); list-style: disc; padding-left: 18px; }
@@ -895,12 +878,19 @@ window.PLANNERS = [{"id": "BSME", "name": "B.S. in Mechanical Engineering", "hre
       + `<span class="title">${esc(sub)}</span>${A.bad[ch.id] ? '<span class="flag">Prerequisite order</span>' : ''}</button>`;
   }
 
-  // Chip if unplaced, otherwise a short "where it is" link
-  function trayItem(ch, A) {
-    const t = S.place[ch.id];
-    if (t === undefined) return chipHTML(ch, A);
-    return `<button type="button" class="where${sel === ch.id ? ' sel' : ''}${A.bad[ch.id] ? ' bad' : ''}" data-chip="${esc(ch.id)}">`
-      + `<span>${esc(ch.kind === 'disc' ? ch.title : ch.code)}</span><span>${esc(termLabel(t, true))}</span></button>`;
+  function requirementChoice(req) {
+    const options = req.options.map((o, i) =>
+      `<option value="${i}"${(S.choice[req.id] || 0) === i ? ' selected' : ''}>${esc([...new Set(o)].join(' + '))}</option>`);
+    return `<label class="row"><span>${esc(req.label)}</span><select data-choice="${req.id}">${options.join('')}</select></label>`;
+  }
+
+  function discoveryInput(ch) {
+    return `<label class="row"><span>${esc(ch.title)}</span>`
+      + `<input type="text" data-disc="${ch.id}" value="${esc(ch.detail)}" placeholder="Course (optional)" aria-label="${esc(ch.title)} course"></label>`;
+  }
+
+  function removeExtra(ch) {
+    return `<button type="button" class="mini" data-rm-extra="${ch.id}" aria-label="Remove ${esc(ch.code)}">Remove</button>`;
   }
 
   function teSelect(slot) {
@@ -923,53 +913,49 @@ window.PLANNERS = [{"id": "BSME", "name": "B.S. in Mechanical Engineering", "hre
     return h;
   }
 
+  function electiveChoice(slot) {
+    return `<div class="row col"><span>${esc(slot.label)}</span>${teSelect(slot)}</div>`;
+  }
+
   function renderTray(A) {
     const lock = lockedSlot();
     let h = '<h2>Requirements</h2><p class="lede">Pick a course, then pick a term. Or drag it.</p>';
     for (const g of P.groups) {
       const mine = A.list.filter(ch => ch.group === g.id);
-      const done = mine.filter(ch => S.place[ch.id] !== undefined).length;
+      const unplaced = mine.filter(ch => S.place[ch.id] === undefined);
+      const done = mine.length - unplaced.length;
       h += `<section class="group g-${g.id}"><h3><span class="dot"></span>${esc(g.label)}`
         + (mine.length ? `<span class="count">${done}/${mine.length} placed</span>` : '') + '</h3>';
 
       for (const req of P.reqs.filter(r => r.group === g.id)) {
-        if (req.options.length > 1) {
-          h += `<label class="row"><span>${esc(req.label)}</span><select data-choice="${req.id}">`;
-          req.options.forEach((o, i) => {
-            h += `<option value="${i}"${(S.choice[req.id] || 0) === i ? ' selected' : ''}>${esc([...new Set(o)].join(' + '))}</option>`;
-          });
-          h += '</select></label>';
-        }
-        h += '<div class="items">' + mine.filter(ch => ch.req === req).map(ch => trayItem(ch, A)).join('') + '</div>';
+        const remaining = unplaced.filter(ch => ch.req === req);
+        if (!remaining.length) continue;
+        if (req.options.length > 1) h += requirementChoice(req);
+        h += '<div class="items">' + remaining.map(ch => chipHTML(ch, A)).join('') + '</div>';
       }
 
       if (g.id === 'disc') {
-        for (const d of P.discovery) {
-          const ch = mine.find(c => c.id === d.id);
-          h += `<div class="row"><span>${esc(d.label)}</span>`
-            + `<input type="text" data-disc="${d.id}" value="${esc(S.disc[d.id] || '')}" placeholder="Course (optional)" aria-label="${esc(d.label)} course"></div>`
-            + `<div class="items">${trayItem(ch, A)}</div>`;
+        for (const ch of unplaced.filter(c => c.kind === 'disc')) {
+          h += discoveryInput(ch) + `<div class="items">${chipHTML(ch, A)}</div>`;
         }
       }
 
       if (g.id === 'te') {
         for (const slot of P.te.slots) {
-          h += `<div class="row col"><span>${esc(slot.label)}</span>`;
           if (slot.id === lock) {
-            h += `<p class="note">${esc(P.te.linearity.text)}</p></div>`;
+            h += `<div class="row col"><span>${esc(slot.label)}</span><p class="note">${esc(P.te.linearity.text)}</p></div>`;
             continue;
           }
-          h += teSelect(slot) + '</div>';
-          h += `<div class="items">${trayItem(mine.find(c => c.id === slot.id), A)}</div>`;
+          const ch = unplaced.find(c => c.id === slot.id);
+          if (ch) h += electiveChoice(slot) + `<div class="items">${chipHTML(ch, A)}</div>`;
         }
         h += '<details><summary>Elective rules</summary><ul>' + P.rules.map(r => `<li>${esc(r)}</li>`).join('') + '</ul></details>';
       }
 
       if (g.id === 'extra') {
         h += '<p class="note">Add anything else: prerequisite math, a minor, free electives, AP credit.</p>';
-        for (const x of S.extra) {
-          const ch = mine.find(c => c.id === x.id);
-          h += `<div class="items x">${trayItem(ch, A)}<button type="button" class="mini" data-rm-extra="${x.id}" aria-label="Remove ${esc(x.code)}">Remove</button></div>`;
+        for (const ch of unplaced) {
+          h += `<div class="items x">${chipHTML(ch, A)}${removeExtra(ch)}</div>`;
         }
         h += '<div class="inline"><input type="text" id="x-code" placeholder="Code, e.g. MATH 418" aria-label="Course code">'
           + '<input type="number" id="x-cr" min="0" max="8" value="4" aria-label="Credits">'
@@ -1035,16 +1021,22 @@ window.PLANNERS = [{"id": "BSME", "name": "B.S. in Mechanical Engineering", "hre
     if (ch.kind !== 'disc' && ch.title) h += `<p class="dtitle">${esc(ch.title)}</p>`;
     h += `<p class="meta">${esc(ch.crText || ch.cr)} credits · ${esc(g.label)} · ${t === undefined ? 'Not placed' : esc(termLabel(t))}</p>`;
     if (ch.kind === 'disc') {
-      h += '<p class="note">Any course carrying this Discovery attribute. Name it in the list at left if you have one in mind.</p>';
+      h += '<p class="note">Any course carrying this Discovery attribute.</p>';
     } else if (ch.kind === 'te' && !ch.filled) {
-      h += '<p class="note">Choose the course in the Technical electives list at left.</p>';
+      if (t === undefined) h += '<p class="note">Choose the course in the Technical electives list at left.</p>';
     } else if (ch.kind === 'extra' || ch.custom) {
       h += '<p class="note">Prerequisites aren\'t checked for courses you add yourself.</p>';
     } else {
       h += '<h3>Prerequisites</h3>' + preHTML(ch, A);
     }
     if (ch.note) h += `<p class="note">${esc(ch.note)}</p>`;
-    if (t !== undefined) h += `<button type="button" data-unplace="${esc(ch.id)}">Take out of ${esc(termLabel(t))}</button>`;
+    if (t !== undefined) {
+      if (ch.req && ch.req.options.length > 1) h += requirementChoice(ch.req);
+      if (ch.kind === 'disc') h += discoveryInput(ch);
+      if (ch.kind === 'te') h += electiveChoice(ch.slot);
+      h += `<button type="button" data-unplace="${esc(ch.id)}">Take out of ${esc(termLabel(t))}</button>`;
+      if (ch.kind === 'extra') h += ' ' + removeExtra(ch);
+    }
     return h;
   }
 
