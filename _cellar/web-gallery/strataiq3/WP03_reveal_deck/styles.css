@@ -1,0 +1,208 @@
+/* WP03 — Kalman filter deck: local styling on top of reveal.js white theme.
+   All fonts fall back to system sans-serif; nothing is fetched remotely. */
+
+:root {
+  --accent: #c8102e;
+  --ink: #16181d;
+  --dim: #6b7280;
+  --blue: #1d4ed8;
+  --line: #d7dbe2;
+}
+
+.reveal {
+  font-family: "Source Sans Pro", "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+}
+
+.reveal h1, .reveal h2 {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.reveal h1 { font-size: 2.1em; margin-bottom: 0.2em; }
+.reveal h2 { font-size: 1.25em; margin-bottom: 0.45em; }
+.reveal p  { line-height: 1.35; }
+
+.reveal .kicker {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.65em;
+  margin-bottom: 0.1em;
+}
+.reveal .subtitle { font-size: 0.85em; color: var(--dim); }
+.reveal .byline   { font-size: 0.6em; color: var(--dim); margin-top: 1.1em; }
+.reveal .dim  { color: var(--dim); }
+.reveal .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.92em; }
+.reveal .small { font-size: 0.62em; }
+
+.reveal ul { font-size: 0.8em; }
+.reveal ul li { margin-bottom: 0.45em; }
+
+/* ---- layout helpers ---- */
+.reveal .two-col {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  text-align: left;
+  font-size: 0.85em;
+}
+.reveal .two-col > * { flex: 1 1 0; min-width: 0; }
+
+.reveal .box {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  padding: 14px 18px;
+  background: #fafafa;
+}
+.reveal .box-title {
+  font-weight: 700;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.35em;
+}
+.reveal .box p { font-size: 0.78em; margin: 0.25em 0; }
+
+/* ---- equations ---- */
+.reveal .eq-block { margin: 0.35em 0; }
+.reveal .eq-block p { margin: 0.45em 0; }
+.reveal .katex-display { margin: 0.35em 0; }
+.reveal .katex { font-size: 1.18em; }
+.reveal .eq-block .katex { font-size: 1.32em; }
+.reveal .eq-line { font-size: 1.05em; }
+.reveal .eq-line .katex { font-size: 1.45em; }
+
+.reveal .takeaway {
+  font-size: 0.72em;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  padding-top: 0.5em;
+  margin-top: 0.7em;
+}
+
+/* fragments reveal term by term on the equation lines */
+.reveal .fragment { transition: opacity 0.35s ease, visibility 0.35s ease; }
+
+/* ---- auto-animate covariance ellipse ----
+   The [data-id] element itself carries NO transform: reveal.js auto-animate
+   replaces transforms on paired elements with its own translate/scale delta,
+   so centering is done with margins and the visual tilt lives on an
+   unpaired child that reveal crossfades. */
+.reveal .stage {
+  position: relative;
+  width: 760px;
+  height: 340px;
+  margin: 0 auto 0.4em;
+}
+.reveal .stage .cov {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgba(200, 16, 46, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reveal .cov .ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.reveal .cov.prior .ring { transform: rotate(28deg); }
+.reveal .cov.post  .ring { transform: rotate(10deg); }
+.reveal .cov .ell-label { color: var(--accent); font-size: 0.75em; font-weight: 700; }
+.reveal .cov.prior {
+  width: 470px;
+  height: 210px;
+  margin: -105px 0 0 -235px;
+}
+.reveal .cov.post {
+  width: 210px;
+  height: 96px;
+  margin: -48px 0 0 -105px;
+}
+.reveal .traj {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 50%;
+  border-top: 2px dashed #b6bcc6;
+}
+.reveal .traj.prior { transform: rotate(28deg); }
+.reveal .traj.post  { transform: rotate(10deg); }
+.reveal .est-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+.reveal .meas-dot {
+  position: absolute;
+  left: 63.5%;
+  top: 55%;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+}
+.reveal .axis-hint {
+  position: absolute;
+  left: 40px;
+  bottom: 6px;
+  color: var(--dim);
+}
+.reveal .caption { font-size: 0.68em; color: var(--ink); }
+
+/* ---- interactive simulation slide ---- */
+.reveal .sim-slide h2 { margin-bottom: 0.2em; }
+.reveal #sim svg { display: block; margin: 0 auto; }
+.reveal .sim-controls {
+  display: flex;
+  gap: 34px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.reveal .slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.62em;
+}
+.reveal .slider-row label { font-weight: 700; white-space: nowrap; }
+.reveal .slider-row input[type="range"] { width: 220px; accent-color: var(--accent); }
+.reveal .slider-row output {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 1.02em;
+  color: var(--dim);
+  min-width: 150px;
+}
+.reveal .sim-readout {
+  font-size: 0.62em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.reveal .legend-item { font-size: 13px; fill: #333; }
+
+/* ---- references ---- */
+.reveal ol.refs {
+  text-align: left;
+  font-size: 0.72em;
+  max-width: 780px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+.reveal ol.refs li { margin-bottom: 0.7em; }
+
+/* KaTeX overflow safety on the 960px canvas */
+.reveal .katex-display > .katex { max-width: 100%; white-space: normal; }

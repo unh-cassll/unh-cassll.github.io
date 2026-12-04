@@ -1,0 +1,240 @@
+/* Deck styling for the Kalman filter lecture.
+   Palette: near-black ground, off-white ink, one red accent (Kalman estimate),
+   one blue accent (raw sensor). Everything local — no web fonts. */
+
+:root {
+  --ink: #eef1f7;
+  --ink-dim: #9aa4b8;
+  --accent: #ff5d47;      /* Kalman estimate / emphasis */
+  --sensor: #6ea8ff;      /* measurements, model side */
+  --true: #8f9bb0;        /* ground truth */
+  --panel: #141824;
+  --line: #2a3040;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Helvetica Neue", Helvetica, Arial, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+.reveal {
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--ink);
+}
+.reveal .slides { text-align: left; }
+.reveal .slides section { width: 100%; height: 100%; padding: 0.4em 0; }
+
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: var(--sans);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0 0 0.35em;
+}
+.reveal h1 { font-size: 2.6em; font-weight: 700; }
+.reveal h2 { font-size: 1.5em; font-weight: 700; }
+.reveal h3 { font-size: 1.05em; font-weight: 700; color: var(--accent); }
+.reveal p, .reveal li, .reveal td, .reveal th { line-height: 1.42; }
+.reveal ul, .reveal ol { margin-left: 1.1em; }
+.reveal .slides p { margin: 0 0 0.5em; }
+
+/* ---- title slide ---- */
+.reveal .kicker {
+  font-family: var(--mono);
+  font-size: 0.55em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6em;
+}
+.reveal h1.plain { margin-bottom: 0.18em; }
+.reveal .subtitle { font-size: 0.95em; color: var(--ink); max-width: 22em; }
+.reveal .byline { font-family: var(--mono); font-size: 0.5em; color: var(--ink-dim); }
+
+/* ---- shared bits ---- */
+.reveal .where {
+  font-family: var(--mono);
+  font-size: 0.42em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  vertical-align: 0.55em;
+  margin-left: 0.8em;
+}
+.reveal .lead { font-size: 0.85em; color: var(--ink-dim); }
+.reveal .hint {
+  font-size: 0.6em;
+  color: var(--ink-dim);
+  border-left: 3px solid var(--accent);
+  padding-left: 0.7em;
+  margin-top: 0.7em;
+}
+.reveal ul.tight li, .reveal ol.tight li { margin-bottom: 0.32em; font-size: 0.78em; }
+.reveal .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.2em; align-items: start; }
+.reveal .mono { font-family: var(--mono); }
+
+/* ---- equations ---- */
+.reveal .katex { font-size: 1.02em; }
+.reveal .eq-block { margin: 0.5em 0 0.7em; }
+.reveal .eq-block .eq {
+  font-size: 1.05em;
+  padding: 0.28em 0 0.28em 0.9em;
+  border-left: 2px solid var(--line);
+  margin-bottom: 0.35em;
+}
+.reveal .eq .eqtag {
+  display: inline-block;
+  min-width: 5.2em;
+  font-family: var(--mono);
+  font-size: 0.5em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-right: 0.4em;
+  vertical-align: 0.5em;
+}
+.reveal .eq.boxed {
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  padding: 0.4em 0.6em 0.4em 0.9em;
+  background: rgba(255, 93, 71, 0.07);
+}
+
+/* term-by-term reveal: each fragment is one term of the equation */
+.reveal .eqstack { margin-top: 0.25em; }
+.reveal .eqline {
+  display: block;
+  margin: 0 0 0.42em;
+  padding: 0.18em 0 0.18em 0.6em;
+  border-left: 2px solid var(--line);
+  font-size: 0.94em;
+  min-height: 1.6em;
+  white-space: nowrap;
+}
+.reveal .eqline.indent { padding-left: 4.2em; }
+.reveal .eqline > .fragment { display: inline-block; }
+.reveal .eqline > .fragment:not(.ann) { vertical-align: middle; }
+.reveal .eqline .ann {
+  font-family: var(--mono);
+  font-size: 0.46em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  vertical-align: 0.9em;
+  margin-left: 1.1em;
+}
+.reveal .eqline .fragment.visible { color: var(--ink); }
+
+.reveal .eq-block.narrow .eq { font-size: 0.88em; }
+
+/* ---- glossary table ---- */
+.reveal table.glossary { border-collapse: collapse; width: 100%; margin-top: 0.2em; }
+.reveal table.glossary td { border: 0; border-bottom: 1px solid var(--line); padding: 0.22em 0.5em 0.22em 0; font-size: 0.7em; color: var(--ink-dim); }
+.reveal table.glossary td:first-child { width: 6.5em; color: var(--ink); }
+
+/* ---- figure / panel ---- */
+.reveal figure.panel { margin: 0; }
+.reveal .panel { background: var(--panel); border: 1px solid var(--line); padding: 0.5em; }
+.reveal .panel svg { width: 100%; height: auto; display: block; }
+.reveal .lbl.small { font-size: 13px; }
+.reveal .panel figcaption { font-size: 0.5em; color: var(--ink-dim); font-family: var(--mono); margin-top: 0.3em; }
+.reveal .bx { fill: #1b2233; stroke: var(--line); stroke-width: 1.5; }
+.reveal .bx.accent { fill: rgba(255, 93, 71, 0.12); stroke: var(--accent); }
+.reveal .lbl { fill: var(--ink); font-size: 15px; text-anchor: middle; font-family: var(--sans); }
+.reveal .lbl.small { fill: var(--ink-dim); }
+.reveal .wire { stroke: var(--sensor); stroke-width: 2; }
+
+/* ---- covariance-ellipse stage (auto-animate pair) ---- */
+.reveal .stage {
+  position: relative;
+  width: 1000px;
+  height: 380px;
+  margin: 0.2em auto 0;
+  background:
+    linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0 / 50px 100%,
+    linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0 / 100% 50px;
+}
+.reveal .stage .axis { position: absolute; height: 1px; background: var(--line); }
+.reveal .stage .cov { position: absolute; }
+.reveal .stage .cov .tilt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: rotate(-26deg);
+  transform-origin: center;
+}
+.reveal .stage .c2 .tilt { border: 2px solid var(--accent); background: rgba(255, 93, 71, 0.10); }
+.reveal .stage .c1 .tilt { border: 2px dashed var(--accent); background: rgba(255, 93, 71, 0.16); }
+.reveal .stage .splat { position: absolute; border-radius: 50%; border: 1px dotted var(--sensor); background: rgba(110, 168, 255, 0.06); }
+.reveal .stage .dot { position: absolute; width: 12px; height: 12px; border-radius: 50%; margin: -6px 0 0 -6px; }
+.reveal .stage .dot.true { background: var(--true); }
+.reveal .stage .dot.est { background: var(--accent); width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+.reveal .stage .dot.meas { background: var(--sensor); border-radius: 2px; }
+.reveal .stage .tag { position: absolute; font-family: var(--mono); font-size: 16px; letter-spacing: 0.04em; color: var(--ink-dim); }
+.reveal .stage .t-est { color: var(--accent); }
+.reveal .stage .t-meas { color: var(--sensor); }
+.reveal .caption { font-size: 0.62em; color: var(--ink-dim); margin-top: 0.35em; }
+
+/* ---- live simulation ---- */
+.reveal .sim-slide h2 { margin-bottom: 0.15em; }
+/* chart + controls side by side inside the 1280x720 canvas */
+.reveal .sim-wrap { display: flex; gap: 26px; align-items: flex-start; }
+#sim { flex: 1 1 auto; min-width: 0; max-width: 100%; height: auto; display: block; background: #0e1119; border: 1px solid var(--line); }
+#sim .grid line { stroke: rgba(255, 255, 255, 0.06); shape-rendering: crispEdges; }
+#sim .domain, #sim .tick line { stroke: #39404f; }
+#sim .tick text { fill: var(--ink-dim); font-family: var(--mono); font-size: 14px; }
+#sim .axlabel { fill: var(--ink-dim); font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; }
+#sim .true-line { fill: none; stroke: var(--true); stroke-width: 2.5; stroke-dasharray: 7 5; }
+#sim .est-line { fill: none; stroke: var(--accent); stroke-width: 3; }
+#sim .band { fill: var(--accent); fill-opacity: 0.18; stroke: none; }
+#sim .meas-dot { fill: var(--sensor); fill-opacity: 0.65; }
+
+/* NOTE: the class is NOT called .controls — that name belongs to reveal.js's
+   own navigation widget, which sets font-size: .5em and would shrink-wrap
+   everything below it. */
+.reveal .panel-controls { flex: 0 0 320px; display: flex; flex-direction: column; gap: 0.55em; font-size: 0.42em; }
+.reveal .ctl { display: block; font-size: 1em; }
+.reveal .ctl-name { display: block; font-family: var(--mono); font-size: 1em; color: var(--ink); }
+.reveal .ctl-name em { font-style: normal; color: var(--accent); float: right; }
+.reveal .ctl input[type="range"] { width: 100%; margin: 0.45em 0 0.1em; accent-color: var(--accent); height: 1.2em; }
+.reveal .ctl-hint { display: block; font-family: var(--mono); font-size: 0.85em; color: var(--ink-dim); }
+.reveal .readouts { font-size: 0.95em; border-top: 1px solid var(--line); padding-top: 0.45em; }
+.reveal .readouts > div { display: flex; justify-content: space-between; gap: 0.6em; margin-bottom: 0.25em; }
+.reveal .ro-key { font-family: var(--mono); color: var(--ink-dim); }
+.reveal .readouts output { font-family: var(--mono); color: var(--ink); }
+.reveal button {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  padding: 0.7em 0.8em;
+  cursor: pointer;
+}
+.reveal button:hover { background: rgba(255, 93, 71, 0.16); }
+.reveal .legend { font-family: var(--mono); font-size: 0.46em; color: var(--ink-dim); margin-top: 0.3em; }
+.reveal .legend .k { display: inline-block; width: 1.6em; height: 0.45em; margin: 0 0.35em 0 1.1em; vertical-align: middle; }
+.reveal .legend .k.true { background: var(--true); }
+.reveal .legend .k.meas { background: var(--sensor); border-radius: 50%; width: 0.6em; height: 0.6em; }
+.reveal .legend .k.est { background: var(--accent); }
+.reveal .legend .k.band { background: rgba(255, 93, 71, 0.35); height: 0.9em; }
+
+/* ---- references ---- */
+.reveal .ref-heading { font-family: var(--mono); font-size: 0.5em; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.reveal .refs-list li { font-size: 0.62em; color: var(--ink); margin-bottom: 0.4em; line-height: 1.35; }
+.reveal .refs-list em { color: var(--ink); }
+
+/* lists on the dense slides must fit the 720px slide height */
+.reveal .dense ul.tight li, .reveal .dense ol.tight li { font-size: 0.7em; margin-bottom: 0.28em; }
+
+/* NOTE on responsiveness: reveal.js lays the deck out on a fixed 1280x720
+   canvas and scales that whole canvas to the viewport (see `width`, `height`,
+   `minScale`../index.html`maxScale` in deck.js). Viewport media queries would therefore
+   re-flow the slide for the *browser* window rather than the slide box, so the
+   grids above are authored for the 1280x720 canvas and scaled as one unit.
+   minScale keeps the scaled-down phone view readable instead of tiny. */
+@media (max-width: 700px) {
+  .reveal .panel-controls { gap: 0.6em; }
+}

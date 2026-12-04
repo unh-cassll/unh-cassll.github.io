@@ -1,0 +1,235 @@
+/* Styles for index.html, layered over reveal.js theme "white". */
+
+.reveal {
+  font-size: 30px;
+}
+
+.reveal h1 {
+  font-size: 2.2em;
+  color: #1a365d;
+}
+
+.reveal h2 {
+  font-size: 1.25em;
+  color: #1a365d;
+  margin-bottom: 0.4em;
+}
+
+.reveal h3 {
+  font-size: 0.85em;
+  color: #2b6cb0;
+  text-transform: none;
+  margin-bottom: 0.3em;
+}
+
+.reveal .subtitle {
+  font-size: 0.8em;
+  color: #2d3748;
+}
+
+.reveal .small {
+  font-size: 0.7em;
+  color: #4a5568;
+}
+
+.reveal .caption {
+  font-size: 0.6em;
+  color: #4a5568;
+  margin-top: 0.4em;
+}
+
+.reveal ul.compact li {
+  margin: 0.2em 0;
+}
+
+.reveal code {
+  font-size: 0.9em;
+  background: #edf2f7;
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+.reveal .eq {
+  margin: 0.5em 0;
+  font-size: 0.85em;
+}
+
+.reveal .eq-col {
+  text-align: left;
+  font-size: 0.72em;
+}
+
+.reveal .eq-col > div {
+  margin: 0.45em 0;
+  text-align: left;
+}
+
+.reveal .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+  align-items: start;
+  text-align: left;
+}
+
+.reveal .two-col > div {
+  min-width: 0;
+}
+
+/* Predict/update fragments: keep the equations left-aligned */
+.reveal section .fragment.eq-line {
+  text-align: left;
+}
+
+/* Predict/update flow diagram */
+.reveal .flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin-top: 1em;
+  font-size: 0.7em;
+}
+
+.reveal .flow .box {
+  border: 2px solid #2b6cb0;
+  border-radius: 10px;
+  padding: 0.5em 0.7em;
+  background: #ebf4ff;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.reveal .flow .box-strong {
+  background: #bee3f8;
+  border-color: #1a365d;
+}
+
+.reveal .flow .plus,
+.reveal .flow .arrow {
+  font-size: 1.6em;
+  color: #2b6cb0;
+}
+
+/* Covariance ellipse stage (auto-animate pair) */
+.reveal .stage {
+  position: relative;
+  width: 600px;
+  height: 320px;
+  margin: 0.6em auto 0;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  background: #fbfdff;
+  font-size: 1rem;
+}
+
+.reveal .stage .axis {
+  position: absolute;
+  background: #a0aec0;
+}
+
+.reveal .stage .axis-x {
+  left: 0;
+  right: 0;
+  top: 159px;
+  height: 1px;
+}
+
+.reveal .stage .axis-y {
+  top: 0;
+  bottom: 0;
+  left: 299px;
+  width: 1px;
+}
+
+.reveal .stage .cov-ell {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid #2b6cb0;
+  border-radius: 50%;
+  background: rgba(43, 108, 176, 0.18);
+}
+
+.reveal .stage .dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.reveal .stage .dot.est {
+  background: #1a365d;
+}
+
+.reveal .stage .dot.meas {
+  background: #dd6b20;
+}
+
+/* Simulation slide */
+.reveal .sim-wrap {
+  margin: 0 auto;
+  max-width: 960px;
+}
+
+.reveal .sim-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+}
+
+.reveal .sim-wrap svg text {
+  font-size: 15px;
+  fill: #2d3748;
+}
+
+.reveal .sim-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  margin-top: 0.4em;
+  font-size: 0.6em;
+  text-align: left;
+}
+
+.reveal .sim-controls label {
+  display: block;
+}
+
+.reveal .sim-controls input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.3em;
+}
+
+.reveal .sim-controls output {
+  font-weight: bold;
+  color: #1a365d;
+}
+
+.reveal .sim-readout {
+  margin-top: 0.3em;
+  min-height: 1.4em;
+}
+
+/* References slide */
+.reveal ul.refs {
+  font-size: 0.6em;
+  text-align: left;
+  list-style: none;
+  padding-left: 0;
+}
+
+.reveal ul.refs li {
+  margin: 0.35em 0;
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+
+/* Narrow viewports: stack two-column layouts */
+@media (max-width: 700px) {
+  .reveal .two-col,
+  .reveal .sim-controls {
+    grid-template-columns: 1fr;
+  }
+}

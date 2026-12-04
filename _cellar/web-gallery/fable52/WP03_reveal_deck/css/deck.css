@@ -1,0 +1,286 @@
+/* Deck styles, layered on the reveal.js white theme */
+
+:root {
+  --ink: #191919;
+  --ink-2: #5c5c5c;
+  --rule: #d9d9d9;
+  --surface: #ffffff;
+  --surface-2: #f4f6f9;
+  --accent: #257de0;      /* estimate, model */
+  --accent-2: #f47230;    /* measurements, sensor */
+  --r-main-font-size: 27px;
+  --r-main-color: var(--ink);
+  --r-heading-color: var(--ink);
+  --r-link-color: var(--accent);
+}
+
+.reveal { font-size: 27px; color: var(--ink); }
+.reveal .slides { text-align: left; }
+.reveal .slides section { box-sizing: border-box; padding: 18px 44px 0; }
+.reveal .slides section > section { padding: 18px 44px 0; }
+.reveal .slides > section.stack { padding: 0; }
+
+.reveal h1, .reveal h2, .reveal h3 {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--ink);
+}
+.reveal h1 { font-size: 3.1em; margin: 0 0 0.25em; }
+.reveal h2 {
+  font-size: 1.6em;
+  margin: 0 0 0.55em;
+  padding-bottom: 0.3em;
+  border-bottom: 3px solid var(--accent);
+}
+.reveal h3 { font-size: 1em; margin: 0 0 0.25em; }
+.reveal p { margin: 0 0 0.6em; line-height: 1.35; }
+.reveal ul, .reveal ol { display: block; margin: 0 0 0.6em 1.1em; }
+.reveal li { margin-bottom: 0.4em; line-height: 1.3; }
+.reveal em { font-style: italic; }
+.reveal kbd {
+  font-family: inherit;
+  font-size: 0.9em;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0 0.35em;
+  background: var(--surface-2);
+}
+
+.reveal .katex { font-size: 1.08em; }
+.reveal .katex-display { margin: 0.35em 0; }
+.reveal .eq { overflow: visible; }
+
+/* Layout helpers */
+.step-label .katex, .loop-box h3 .katex { text-transform: none; letter-spacing: 0; }
+.reveal .slides section section .eq .katex { font-size: 1.25em; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+.lead { font-size: 1.1em; color: var(--ink-2); }
+.step-label {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2em !important;
+}
+.stack-tag { font-size: 0.7em; color: var(--ink-2); margin-top: -0.6em !important; }
+.aside-text { font-size: 0.78em; color: var(--ink-2); }
+.takeaway {
+  border-left: 5px solid var(--accent);
+  background: var(--surface-2);
+  padding: 0.5em 0.8em;
+  margin-top: 0.6em !important;
+  font-size: 0.95em;
+}
+.tight { font-size: 0.88em; }
+.tight li { margin-bottom: 0.3em; }
+
+/* Title slide */
+.title-slide { padding-top: 110px !important; }
+.title-slide .kicker {
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title-slide .subtitle { font-size: 1.25em; color: var(--ink-2); max-width: 24em; }
+.title-slide .hint { font-size: 0.68em; color: var(--ink-2); margin-top: 1.2em; }
+.title-art { display: block; width: 62%; max-width: 760px; height: auto; margin: 1.2em 0 0; }
+.ta-band { fill: var(--accent); opacity: 0.16; }
+.ta-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.ta-dots circle { fill: var(--accent-2); stroke: #fff; stroke-width: 1.5; }
+
+/* Problem slide */
+.card {
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5em 0.8em 0.2em;
+  margin-bottom: 0.7em;
+  background: var(--surface);
+}
+.card-sensor { border-left-color: var(--accent-2); }
+.card p { font-size: 0.88em; margin-bottom: 0.2em; }
+.card .katex { font-size: 0.95em; }
+.reveal table.symbols { margin: 0; font-size: 0.8em; border-collapse: collapse; width: 100%; }
+.reveal table.symbols td {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.3em 0.5em 0.3em 0;
+  vertical-align: middle;
+}
+.reveal table.symbols td:first-child { white-space: nowrap; width: 5.2em; }
+
+/* Predict / update equations with term-by-term fragments */
+.bigeq { margin: 0.4em 0 0.7em; }
+.bigeq .katex { font-size: 1.75em; }
+.bigeq.boxed {
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface-2);
+  padding: 0.1em 0.5em;
+  margin-bottom: 0.9em;
+}
+.bigeq.boxed .katex { font-size: 1.45em; }
+.reveal .katex .fragment { transition: opacity 0.3s ease, color 0.3s ease; }
+.reveal .katex .fragment.current-fragment { color: var(--accent); }
+.captions { list-style: none; margin: 0 !important; padding: 0; max-width: 34em; margin-inline: auto !important; }
+.captions li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  font-size: 0.92em;
+  color: var(--ink-2);
+  margin-bottom: 0.35em;
+}
+.captions li.current-fragment { color: var(--ink); font-weight: 600; }
+.captions .num {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  line-height: 1.5em;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--ink);
+}
+.captions li.current-fragment .num { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Covariance ellipse slides */
+.ell-cols { grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+.ellplot { position: relative; flex: none; }
+.ellplot svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.ellplot .axis path, .ellplot .axis line { stroke: #b5b5b5; }
+.ellplot .axis text, .ellplot .axis-label { fill: var(--ink-2); font-size: 13px; font-family: inherit; }
+.ellplot .grid line { stroke: #ececec; }
+.ellplot .ghost { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ellplot .strip { fill: var(--accent-2); opacity: 0.16; }
+.ellplot .strip-line { stroke: var(--accent-2); stroke-width: 2; }
+.ell-box { position: absolute; }
+.ell-rot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(37, 125, 224, 0.28);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ell-mean {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px #fff;
+}
+.ell-tag {
+  position: absolute;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.ell-text .katex { font-size: 0.98em; }
+
+/* Simulation slide */
+.sim-layout { display: grid; grid-template-columns: 1fr 330px; gap: 28px; align-items: start; }
+.sim-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+.sim-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { display: inline-block; width: 26px; height: 0; }
+.sw-truth { border-top: 2px dashed var(--ink); }
+.sw-est { border-top: 3px solid var(--accent); }
+.sw-meas { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); margin: 0 8px; }
+.sw-band { height: 12px; background: rgba(37, 125, 224, 0.2); border-radius: 2px; }
+#sim-chart svg { display: block; width: 100%; height: auto; touch-action: none; }
+#sim-chart .axis path, #sim-chart .axis line { stroke: #b5b5b5; }
+#sim-chart .axis text, #sim-chart .axis-label { fill: var(--ink-2); font-size: 13px; font-family: inherit; }
+#sim-chart .grid line { stroke: #ececec; }
+#sim-chart .grid path { stroke: none; }
+#sim-chart .band { fill: var(--accent); opacity: 0.2; }
+#sim-chart .truth { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 5; }
+#sim-chart .est { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+#sim-chart .meas { fill: var(--accent-2); stroke: #fff; stroke-width: 1; }
+#sim-chart .cursor { stroke: var(--ink-2); stroke-width: 1; }
+.sim-hover { font-size: 15px !important; color: var(--ink-2); min-height: 1.4em; margin: 2px 0 0 !important; font-variant-numeric: tabular-nums; }
+.sim-controls { font-size: 17px; }
+.sim-controls label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 600; margin-top: 6px; }
+.sim-controls label.check { justify-content: flex-start; font-weight: 400; margin-top: 12px; line-height: 1.25; align-items: flex-start; }
+.sim-controls label.check input { margin: 3px 4px 0 0; width: 17px; height: 17px; flex: none; accent-color: var(--accent); }
+.sim-controls output { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink); }
+.sim-controls input[type=range] { width: 100%; margin: 4px 0 6px; height: 26px; accent-color: var(--accent); cursor: pointer; }
+.sim-controls button {
+  display: block;
+  font: inherit;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+.sim-controls button:hover { background: var(--surface-2); }
+.sim-controls input:focus-visible, .sim-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sim-world { font-size: 14px !important; color: var(--ink-2); min-height: 1.3em; margin: 2px 0 6px !important; }
+.reveal .sim-stats { display: block; margin: 12px 0 8px; border-top: 1px solid var(--rule); }
+.sim-stats div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+.sim-stats dt { color: var(--ink-2); font-weight: 400; }
+.sim-stats dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.sim-model { font-size: 15px !important; color: var(--ink-2); margin: 0 !important; }
+
+/* Recap */
+.recap-cols { grid-template-columns: 1.05fr 1fr; }
+.loop-box { border: 1px solid var(--rule); border-left: 6px solid var(--accent); border-radius: 6px; padding: 0.3em 0.8em 0.1em; }
+.loop-update { border-left-color: var(--accent-2); }
+.loop-box h3 { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
+.loop-box .katex { font-size: 0.95em; }
+.loop-arrows { display: flex; justify-content: space-around; font-size: 0.78em; color: var(--ink-2); padding: 0.35em 0; }
+.practice li { margin-bottom: 0.55em; }
+
+/* References */
+.refs { font-size: 0.8em; padding-left: 0.4em; }
+.refs li { margin-bottom: 0.55em; }
+
+/* Portrait layout for narrow viewports (deck size 420 x 900) */
+html.narrow .reveal { font-size: 21px; }
+html.narrow .reveal .slides section,
+html.narrow .reveal .slides section > section { padding: 10px 14px 0; }
+html.narrow .reveal .slides > section.stack { padding: 0; }
+html.narrow .reveal h1 { font-size: 2.5em; }
+html.narrow .reveal h2 { font-size: 1.35em; margin-bottom: 0.5em; }
+html.narrow .cols,
+html.narrow .ell-cols,
+html.narrow .recap-cols,
+html.narrow .sim-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+html.narrow .title-slide { padding-top: 150px !important; }
+html.narrow .title-art { width: 100%; }
+html.narrow .reveal .katex { font-size: 1em; }
+html.narrow .card .katex { font-size: 0.86em; }
+html.narrow .reveal table.symbols { font-size: 0.78em; }
+html.narrow .bigeq .katex { font-size: 1.3em; }
+html.narrow .bigeq.boxed .katex { font-size: 1.05em; }
+html.narrow .bigeq { margin: 1em 0 1.4em; }
+html.narrow .captions li { margin-bottom: 0.7em; }
+html.narrow .ellplot { margin: 0 auto; }
+html.narrow .ell-text .katex { font-size: 0.9em; }
+html.narrow .loop-box .katex { font-size: 0.88em; }
+html.narrow .practice { font-size: 0.82em; }
+html.narrow .practice li { margin-bottom: 0.3em; }
+html.narrow .refs { font-size: 0.78em; }
+html.narrow .reveal .slides section section .eq .katex { font-size: 1em; }
+html.narrow .sim-slide h2 { font-size: 1.12em; }
+html.narrow .sim-model { display: none; }
+html.narrow .sim-legend { font-size: 13px; gap: 2px 12px; }
+html.narrow .sim-controls { font-size: 15px; }
+html.narrow .sim-hover { font-size: 12.5px !important; }
+html.narrow .sim-controls input[type=range] { height: 30px; }
+html.narrow .reveal .sim-stats { margin: 8px 0 6px; }
+html.narrow .sim-stats div { padding: 3px 0; }
+html.narrow .sim-controls label.check { margin-top: 6px; }

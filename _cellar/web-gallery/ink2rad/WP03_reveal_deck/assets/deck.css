@@ -1,0 +1,158 @@
+/* Deck-specific styles (on top of reveal.js black theme) */
+:root {
+  --accent: #ff7a45;
+  --accent-2: #4dd0e1;
+  --ink: #f2ede4;
+}
+
+.reveal {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.reveal .slides section {
+  text-align: left;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.15;
+}
+
+.reveal h2 {
+  font-size: 1.6em;
+  margin-bottom: 0.5em;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.25em;
+}
+
+.reveal h1 {
+  font-size: 2.6em;
+  color: #fff;
+}
+
+.title-slide {
+  text-align: center !important;
+}
+.title-slide h1 {
+  font-size: 3.2em;
+  background: linear-gradient(90deg, #ffd9a0, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.title-slide .subtitle {
+  font-size: 1.25em;
+  color: #d8d2c4;
+  margin-top: 0.4em;
+}
+.title-slide .meta {
+  font-size: 0.8em;
+  color: #8f887a;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 1.4em;
+}
+
+.reveal .equation {
+  font-size: 1.35em;
+  margin: 0.55em 0;
+  color: #fff;
+}
+.reveal .equation .katex { font-size: 1.05em; }
+
+.reveal .small-note {
+  font-size: 0.78em;
+  color: #b7b0a0;
+  font-style: italic;
+}
+
+.reveal ul {
+  display: block;
+  margin: 0.6em 0 0 0.2em;
+  padding-left: 1.4em;
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+.reveal li { margin: 0.35em 0; }
+
+.reveal .references {
+  font-size: 0.72em;
+  line-height: 1.5;
+  padding-left: 1.2em;
+}
+.reveal .references li { margin: 0.5em 0; }
+.reveal .references em { color: #d8d2c4; }
+
+/* Ellipse slide */
+.reveal #ellipse-svg {
+  width: 78%;
+  max-width: 640px;
+  margin: 0.2em auto 0;
+  display: block;
+}
+.reveal .axis { stroke: #6b6558; stroke-width: 1.5; }
+.reveal .axis-label { fill: #9a937f; font-size: 13px; font-style: italic; }
+.reveal .ellipse {
+  fill: rgba(255, 122, 69, 0.22);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.reveal .ellipse.posterior {
+  fill: rgba(77, 208, 225, 0.25);
+  stroke: var(--accent-2);
+}
+.reveal .meas { fill: #fff; stroke: var(--accent); stroke-width: 2; }
+.reveal .ellipse-label { fill: #e8e2d4; font-size: 15px; font-style: italic; }
+#ellipse-group { transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: 300px 190px; }
+
+/* Simulation slide */
+.sim-slide h2 { font-size: 1.35em; }
+.sim-wrap { width: 100%; }
+#sim-chart {
+  width: 100%;
+  max-width: 920px;
+  height: auto;
+  display: block;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 8px;
+}
+.sim-controls {
+  display: flex;
+  gap: 1.2em;
+  flex-wrap: wrap;
+  margin-top: 0.5em;
+  font-size: 0.72em;
+  color: #d8d2c4;
+}
+.sim-controls label { display: flex; align-items: center; gap: 0.5em; flex: 1 1 280px; }
+.sim-controls input[type=range] { flex: 1; accent-color: var(--accent); }
+.sim-controls output { min-width: 3.2em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sim-legend {
+  font-size: 0.62em;
+  color: #b7b0a0;
+  margin-top: 0.35em;
+}
+.sim-legend .lg { margin-right: 0.9em; }
+.lg.true { color: #9a937f; }
+.lg.meas { color: #ffffff; }
+.lg.est { color: var(--accent); }
+.lg.band { color: #4dd0e1; }
+
+@media (max-width: 480px) {
+  .sim-controls { flex-direction: column; gap: 0.45em; }
+  .sim-controls label { flex-direction: column; align-items: stretch; gap: 0.2em; }
+  .sim-controls input[type=range] { width: 100%; }
+  .reveal h2 { font-size: 1.15em; }
+  .reveal h1 { font-size: 1.9em; }
+  .title-slide h1 { font-size: 2.1em; }
+  .reveal .equation { font-size: 1.0em; }
+  .reveal ul { font-size: 0.78em; }
+  .reveal .references { font-size: 0.6em; }
+  .sim-controls { font-size: 0.66em; gap: 0.6em; }
+  .sim-legend { font-size: 0.55em; }
+}
